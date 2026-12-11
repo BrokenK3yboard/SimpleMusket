@@ -1,15 +1,16 @@
 package com.brokenkeyboard.simplemusket;
 
 import com.brokenkeyboard.simplemusket.entity.*;
-import com.brokenkeyboard.simplemusket.item.BulletDispenseBehavior;
 import com.brokenkeyboard.simplemusket.item.MusketItem;
 import com.brokenkeyboard.simplemusket.item.MusketLoading;
 import com.brokenkeyboard.simplemusket.item.MusketState;
 import com.brokenkeyboard.simplemusket.network.ClientPacketHandler;
 import com.brokenkeyboard.simplemusket.network.S2CSoundPayload;
 import net.minecraft.client.Minecraft;
+import net.minecraft.client.core.registries.ClientRegistries;
 import net.minecraft.client.model.HumanoidModel;
 import net.minecraft.client.model.player.PlayerModel;
+import net.minecraft.client.renderer.entity.EntityRendererProvider;
 import net.minecraft.client.renderer.entity.state.AvatarRenderState;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.entity.HumanoidArm;
@@ -19,18 +20,20 @@ import net.minecraft.world.entity.monster.PatrollingMonster;
 import net.minecraft.world.entity.npc.villager.AbstractVillager;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
-import net.minecraft.world.level.block.DispenserBlock;
 import net.minecraft.world.level.levelgen.Heightmap;
 import net.neoforged.api.distmarker.Dist;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.fml.event.lifecycle.FMLCommonSetupEvent;
-import net.neoforged.neoforge.client.event.*;
+import net.neoforged.neoforge.client.event.EntityRenderersEvent;
+import net.neoforged.neoforge.client.event.RenderHandEvent;
+import net.neoforged.neoforge.client.event.RenderLivingEvent;
 import net.neoforged.neoforge.event.entity.EntityAttributeCreationEvent;
 import net.neoforged.neoforge.event.entity.EntityJoinLevelEvent;
 import net.neoforged.neoforge.event.entity.RegisterSpawnPlacementsEvent;
 import net.neoforged.neoforge.network.event.RegisterPayloadHandlersEvent;
 import net.neoforged.neoforge.network.registration.PayloadRegistrar;
+import net.neoforged.neoforge.registries.RegisterEvent;
 import org.joml.Vector3fc;
 
 @SuppressWarnings("unused")
@@ -45,15 +48,8 @@ public class Events {
         }
 
         @SubscribeEvent
-        public static void registerRenders(EntityRenderersEvent.RegisterRenderers event) {
-            event.registerEntityRenderer(ModRegistry.BULLET_ENTITY.value(), BulletEntityRenderer::new);
-            event.registerEntityRenderer(ModRegistry.GUNSLINGER.value(), GunslingerRenderer::new);
-        }
-
-        @SubscribeEvent
         public static void commonSetup(FMLCommonSetupEvent event) {
             ModRegistry.registerSensorGoal();
-            DispenserBlock.registerBehavior(ModRegistry.CARTRIDGE.value(), new BulletDispenseBehavior(ModRegistry.CARTRIDGE.value()));
         }
 
         @SubscribeEvent
@@ -88,15 +84,12 @@ public class Events {
     public static class ClientEvents {
 
         @SubscribeEvent
-        public static void registerConditionalProperties(RegisterSelectItemModelPropertyEvent event) {
-            event.register(ModRegistry.location("musket_state"), MusketState.TYPE);
+        public static void registerConditionalProperties(RegisterEvent event) {
+            event.register(ClientRegistries.ENTITY_RENDERER, ModRegistry.location("gunslinger"), () -> (EntityRendererProvider<Gunslinger>) GunslingerRenderer::new);
+            event.register(ClientRegistries.ENTITY_RENDERER, ModRegistry.location("bullet"), () -> (EntityRendererProvider<BulletEntity>) BulletEntityRenderer::new);
+            event.register(ClientRegistries.SELECT_ITEM_MODEL_PROPERTY_TYPE, registerHelper -> registerHelper.register(ModRegistry.location("musket_state"), MusketState.TYPE));
+            event.register(ClientRegistries.RANGE_SELECT_ITEM_MODEL_PROPERTY_TYPE, registerHelper -> registerHelper.register(ModRegistry.location("musket_loading"), MusketLoading.MAP_CODEC));
         }
-
-        @SubscribeEvent
-        public static void registerRangeProperties(RegisterRangeSelectItemModelPropertyEvent event) {
-            event.register(ModRegistry.location("musket_loading"), MusketLoading.MAP_CODEC);
-        }
-
 
         @SubscribeEvent
         public static void onRenderLivingEventPre(final RenderLivingEvent.Pre<Player, AvatarRenderState, PlayerModel> event) {

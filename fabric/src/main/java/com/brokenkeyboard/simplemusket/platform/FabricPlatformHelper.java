@@ -4,14 +4,16 @@ import com.brokenkeyboard.simplemusket.ModRegistry;
 import com.brokenkeyboard.simplemusket.SimpleMusket;
 import com.brokenkeyboard.simplemusket.network.S2CSoundPayload;
 import com.brokenkeyboard.simplemusket.platform.services.IPlatformHelper;
+import com.mojang.serialization.Codec;
 import com.mojang.serialization.MapCodec;
 import net.fabricmc.fabric.api.networking.v1.PlayerLookup;
 import net.fabricmc.fabric.api.networking.v1.ServerPlayNetworking;
 import net.fabricmc.loader.api.FabricLoader;
-import net.minecraft.advancements.criterion.EntitySubPredicate;
+import net.minecraft.advancements.predicates.entity.EntitySubPredicate;
 import net.minecraft.core.Holder;
 import net.minecraft.core.Registry;
 import net.minecraft.core.component.DataComponentType;
+import net.minecraft.core.dispenser.DispenseBehavior;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.ResourceKey;
@@ -66,7 +68,7 @@ public class FabricPlatformHelper implements IPlatformHelper {
     }
 
     @Override
-    public <T extends EntitySubPredicate> void createEntitySubPredicate(String name, MapCodec<T> codec) {
+    public <T extends EntitySubPredicate> void createEntitySubPredicate(String name, Codec<T> codec) {
         Registry.register(BuiltInRegistries.ENTITY_SUB_PREDICATE_TYPE, ModRegistry.location(name), codec);
     }
 
@@ -78,6 +80,11 @@ public class FabricPlatformHelper implements IPlatformHelper {
     @Override
     public <T> Holder<DataComponentType<T>> createEnchantmentComponent(String name, UnaryOperator<DataComponentType.Builder<T>> operator) {
         return Registry.registerForHolder(BuiltInRegistries.ENCHANTMENT_EFFECT_COMPONENT_TYPE, ModRegistry.location(name), operator.apply(DataComponentType.builder()).build());
+    }
+
+    @Override
+    public <T extends DispenseBehavior> Holder<MapCodec<T>> createDispenseBehavior(String name, MapCodec<T> codec) {
+        return Registry.registerForHolder(BuiltInRegistries.DISPENSE_BEHAVIOR_TYPE, ModRegistry.location(name), codec);
     }
 
     @Override

@@ -15,10 +15,10 @@
           }
         },
         "requirements": {
-          "condition": "minecraft:entity_properties",
+          "type": "minecraft:entity_properties",
           "entity": "direct_attacker",
           "predicate": {
-            "type": "simplemusket:bullet"
+            "minecraft:entity_type": "simplemusket:bullet"
           }
         }
       }

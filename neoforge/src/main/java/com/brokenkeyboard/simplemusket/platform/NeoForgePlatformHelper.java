@@ -4,10 +4,12 @@ import com.brokenkeyboard.simplemusket.ModRegistry;
 import com.brokenkeyboard.simplemusket.SimpleMusket;
 import com.brokenkeyboard.simplemusket.network.S2CSoundPayload;
 import com.brokenkeyboard.simplemusket.platform.services.IPlatformHelper;
+import com.mojang.serialization.Codec;
 import com.mojang.serialization.MapCodec;
-import net.minecraft.advancements.criterion.EntitySubPredicate;
+import net.minecraft.advancements.predicates.entity.EntitySubPredicate;
 import net.minecraft.core.Holder;
 import net.minecraft.core.component.DataComponentType;
+import net.minecraft.core.dispenser.DispenseBehavior;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.server.level.ServerLevel;
@@ -61,7 +63,7 @@ public class NeoForgePlatformHelper implements IPlatformHelper {
     }
 
     @Override
-    public <T extends EntitySubPredicate> void createEntitySubPredicate(String name, MapCodec<T> codec) {
+    public <T extends EntitySubPredicate> void createEntitySubPredicate(String name, Codec<T> codec) {
         SimpleMusket.ENTITY_SUB_PREDICATES.register(name, () -> codec);
     }
 
@@ -73,6 +75,11 @@ public class NeoForgePlatformHelper implements IPlatformHelper {
     @Override
     public <T> Holder<DataComponentType<T>> createEnchantmentComponent(String name, UnaryOperator<DataComponentType.Builder<T>> operator) {
         return ((Holder<DataComponentType<T>>) (Holder<?>) SimpleMusket.ENCHANTMENT_COMPONENTS.register(name, () -> operator.apply(DataComponentType.builder()).build()));
+    }
+
+    @Override
+    public <T extends DispenseBehavior> Holder<MapCodec<T>> createDispenseBehavior(String name, MapCodec<T> codec) {
+        return (Holder<MapCodec<T>>) (Holder<?>) SimpleMusket.DISPENSER_BEHAVIORS.register(name, () -> codec);
     }
 
     @Override

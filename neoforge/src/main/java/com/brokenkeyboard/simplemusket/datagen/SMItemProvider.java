@@ -16,8 +16,9 @@ public class SMItemProvider extends ItemTagsProvider {
     }
 
     @Override
+    @SuppressWarnings("deprecation")
     protected void addTags(HolderLookup.Provider provider) {
-        tag(SMDataPackProvider.MUSKET_ENCHANTABLE).add(ModRegistry.MUSKET.value());
-        tag(ItemTags.DURABILITY_ENCHANTABLE).add(ModRegistry.MUSKET.value());
+        tag(SMDatagen.MUSKET_ENCHANTABLE).add(ModRegistry.MUSKET.value().builtInRegistryHolder().key());
+        tag(ItemTags.DURABILITY_ENCHANTABLE).add(ModRegistry.MUSKET.value().builtInRegistryHolder().key());
     }
 }

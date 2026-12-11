@@ -26,7 +26,7 @@ public class BulletEntityRenderer extends EntityRenderer<BulletEntity, EntityRen
     public void submit(EntityRenderState state, PoseStack poseStack, SubmitNodeCollector submitNodeCollector, CameraRenderState camera) {
         poseStack.pushPose();
         poseStack.scale(0.15F, 0.15F, 0.15F);
-        poseStack.mulPose(camera.orientation);
+        poseStack.rotate(camera.orientation);
         submitNodeCollector.submitCustomGeometry(poseStack, RENDER_TYPE, (pose, buffer) -> {
             vertex(buffer, pose, state.lightCoords, 0.0F, 0, 0, 1);
             vertex(buffer, pose, state.lightCoords, 1.0F, 0, 1, 1);

@@ -1,0 +1,12 @@
+// 26.4	2026-12-10T02:39:29.135882994	Registries for World (simplemusket[1]): [minecraft, simplemusket]
+cbef0cb6566a3d6956d3e0cf123e27f0dc0b2e56 data/minecraft/worldgen/structure/pillager_outpost.json
+9ad5848f90a67a47aa42f9aee52678f72c258ba8 data/simplemusket/damage_type/bullet.json
+b8e1baf6ade15a6c57109ed0e5b92b1680faffd5 data/simplemusket/dispense_behavior/cartridge.json
+6fbf116d05ecc46aa71368851e51a906885496d6 data/simplemusket/enchantment/firepower.json
+94de343e4d9be998825037c1c6de29c6a0fca957 data/simplemusket/enchantment/longshot.json
+89af18e8647fd601821482e534bbdba94160b4aa data/simplemusket/enchantment/repeating.json
+6d127e5961d036e74a38dff34873203b63b8ffba data/simplemusket/enchantment_provider/gunslinger_spawn_musket.json
+6d127e5961d036e74a38dff34873203b63b8ffba data/simplemusket/enchantment_provider/raid/gunslinger_post_wave_3.json
+3a6b009fe966b320b6b9eb1466158480a74aa69c data/simplemusket/enchantment_provider/raid/gunslinger_post_wave_5.json
+29368bd403fd75d1b315e2e0f5cba679247b6ad1 data/simplemusket/villager_trade/weaponsmith/3/emerald_cartridge.json
+f2daff1031efa68ea2d8c5c046ed14b5cf495c91 data/simplemusket/villager_trade/weaponsmith/3/emerald_musket.json

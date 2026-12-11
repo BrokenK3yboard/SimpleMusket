@@ -4,7 +4,8 @@ import com.brokenkeyboard.simplemusket.datagen.SMSkeletonLootModifier;
 import com.brokenkeyboard.simplemusket.platform.Services;
 import com.mojang.serialization.Codec;
 import com.mojang.serialization.MapCodec;
-import net.minecraft.advancements.criterion.EntitySubPredicate;
+import net.minecraft.advancements.predicates.entity.EntitySubPredicate;
+import net.minecraft.core.dispenser.DispenseBehavior;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.network.codec.ByteBufCodecs;
 import net.minecraft.sounds.SoundEvent;
@@ -35,28 +36,30 @@ public class SimpleMusket {
     public static final DeferredRegister<SoundEvent> SOUNDS = DeferredRegister.create(Registries.SOUND_EVENT, Constants.MOD_ID);
     public static final DeferredRegister<MobEffect> EFFECTS = DeferredRegister.create(Registries.MOB_EFFECT, Constants.MOD_ID);
     public static final DeferredRegister.DataComponents DATA_COMPONENTS = DeferredRegister.createDataComponents(Registries.DATA_COMPONENT_TYPE, Constants.MOD_ID);
-    public static final DeferredRegister<MapCodec<? extends EntitySubPredicate>> ENTITY_SUB_PREDICATES = DeferredRegister.create(Registries.ENTITY_SUB_PREDICATE_TYPE, Constants.MOD_ID);
+    public static final DeferredRegister<Codec<? extends EntitySubPredicate>> ENTITY_SUB_PREDICATES = DeferredRegister.create(Registries.ENTITY_SUB_PREDICATE_TYPE, Constants.MOD_ID);
     public static final DeferredRegister<MapCodec<? extends EnchantmentEntityEffect>> ENCHANTMENT_ENTITY_COMPONENTS = DeferredRegister.create(Registries.ENCHANTMENT_ENTITY_EFFECT_TYPE, Constants.MOD_ID);
     public static final DeferredRegister.DataComponents ENCHANTMENT_COMPONENTS = DeferredRegister.createDataComponents(Registries.ENCHANTMENT_EFFECT_COMPONENT_TYPE, Constants.MOD_ID);
-    public static final DeferredRegister<AttachmentType<?>> DATA_ATTACHNMENTS = DeferredRegister.create(NeoForgeRegistries.Keys.ATTACHMENT_TYPES, Constants.MOD_ID);
+    public static final DeferredRegister<MapCodec<? extends DispenseBehavior>> DISPENSER_BEHAVIORS = DeferredRegister.create(Registries.DISPENSE_BEHAVIOR_TYPE, Constants.MOD_ID);
+    public static final DeferredRegister<AttachmentType<?>> DATA_ATTACHMENTS = DeferredRegister.create(NeoForgeRegistries.Keys.ATTACHMENT_TYPES, Constants.MOD_ID);
     public static final DeferredRegister<MapCodec<? extends IGlobalLootModifier>> GLM = DeferredRegister.create(NeoForgeRegistries.Keys.GLOBAL_LOOT_MODIFIER_SERIALIZERS, Constants.MOD_ID);
     public static final DeferredHolder<MapCodec<? extends IGlobalLootModifier>, MapCodec<SMSkeletonLootModifier>> SKELETON_LOOT = GLM.register("skeleton_loot", SMSkeletonLootModifier.CODEC);
-    public static final Supplier<AttachmentType<Boolean>> USING_BAYONET = DATA_ATTACHNMENTS.register(Constants.USING_BAYONET, () -> AttachmentType.builder(() -> false)
+    public static final Supplier<AttachmentType<Boolean>> USING_BAYONET = DATA_ATTACHMENTS.register(Constants.USING_BAYONET, () -> AttachmentType.builder(() -> false)
             .serialize(Codec.BOOL.fieldOf(Constants.USING_BAYONET))
             .sync(ByteBufCodecs.BOOL).build());
 
     public SimpleMusket(ModContainer container, IEventBus bus) {
         ModRegistry.bootstrap();
-        container.registerConfig(ModConfig.Type.COMMON, Config.SPEC);
+        container.registerConfig(ModConfig.Type.SYNCED, Config.SPEC);
         ENTITIES.register(bus);
         ITEMS.register(bus);
         SOUNDS.register(bus);
         EFFECTS.register(bus);
         DATA_COMPONENTS.register(bus);
         ENTITY_SUB_PREDICATES.register(bus);
-        ENCHANTMENT_COMPONENTS.register(bus);
         ENCHANTMENT_ENTITY_COMPONENTS.register(bus);
-        DATA_ATTACHNMENTS.register(bus);
+        ENCHANTMENT_COMPONENTS.register(bus);
+        DISPENSER_BEHAVIORS.register(bus);
+        DATA_ATTACHMENTS.register(bus);
         GLM.register(bus);
         bus.addListener(this::addCreative);
         bus.addListener(this::sendIMC);

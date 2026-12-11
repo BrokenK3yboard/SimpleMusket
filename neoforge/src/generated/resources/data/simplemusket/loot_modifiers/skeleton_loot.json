@@ -1,14 +1,7 @@
 {
   "type": "simplemusket:skeleton_loot",
-  "conditions": [
-    {
-      "condition": "minecraft:any_of",
-      "terms": [
-        {
-          "condition": "neoforge:loot_table_id",
-          "loot_table_id": "minecraft:entities/skeleton"
-        }
-      ]
-    }
-  ]
+  "condition": {
+    "type": "neoforge:loot_table_id",
+    "loot_table_id": "minecraft:entities/skeleton"
+  }
 }

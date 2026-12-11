@@ -1,32 +1,29 @@
 package com.brokenkeyboard.simplemusket.datagen;
 
 import com.brokenkeyboard.simplemusket.ModRegistry;
-import net.minecraft.core.HolderLookup;
+import net.minecraft.advancements.Advancement;
+import net.minecraft.core.Registry;
+import net.minecraft.core.registries.MultiRegistryBootstrap;
 import net.minecraft.core.registries.Registries;
-import net.minecraft.data.PackOutput;
 import net.minecraft.data.recipes.RecipeCategory;
-import net.minecraft.data.recipes.RecipeOutput;
 import net.minecraft.data.recipes.RecipeProvider;
 import net.minecraft.data.recipes.ShapedRecipeBuilder;
+import net.minecraft.data.worldgen.BootstrapContext;
+import net.minecraft.resources.ResourceKey;
 import net.minecraft.tags.ItemTags;
-import net.minecraft.world.item.Item;
 import net.minecraft.world.item.Items;
+import net.minecraft.world.item.crafting.Recipe;
 
-import java.util.concurrent.CompletableFuture;
+import java.util.Set;
 
 public class SMRecipeProvider extends RecipeProvider {
 
-    private final HolderLookup.Provider registries;
-
-    protected SMRecipeProvider(HolderLookup.Provider registries, RecipeOutput output) {
-        super(registries, output);
-        this.registries = registries;
+    protected SMRecipeProvider(BootstrapContext<Recipe<?>> recipeOutput, BootstrapContext<Advancement> advancementOutput) {
+        super(recipeOutput, advancementOutput);
     }
 
     @Override
     protected void buildRecipes() {
-        HolderLookup.RegistryLookup<Item> items = registries.lookupOrThrow(Registries.ITEM);
-
         ShapedRecipeBuilder.shaped(items, RecipeCategory.COMBAT, ModRegistry.MUSKET.value())
                 .define('I', Items.IRON_INGOT)
                 .define('F', Items.FLINT_AND_STEEL)
@@ -53,21 +50,17 @@ public class SMRecipeProvider extends RecipeProvider {
                 .save(output);
     }
 
-    public static class Runner extends RecipeProvider.Runner {
+    public static MultiRegistryBootstrap createRecipeProvider() {
+        return new MultiRegistryBootstrap() {
+            @Override
+            public Set<ResourceKey<? extends Registry<?>>> requestedRegistries() {
+                return Set.of(Registries.RECIPE, Registries.ADVANCEMENT);
+            }
 
-        public Runner(PackOutput output, CompletableFuture<HolderLookup.Provider> lookupProvider) {
-            super(output, lookupProvider);
-        }
-
-        @Override
-        protected SMRecipeProvider createRecipeProvider(HolderLookup.Provider provider, RecipeOutput output) {
-            return new SMRecipeProvider(provider, output);
-        }
-
-        @Override
-        public String getName() {
-            return "ModRecipeProvider";
-        }
+            @Override
+            public void run(BootstrapGetter bootstrapGetter) {
+                new SMRecipeProvider(bootstrapGetter.get(Registries.RECIPE), bootstrapGetter.get(Registries.ADVANCEMENT)).buildRecipes();
+            }
+        };
     }
-
 }

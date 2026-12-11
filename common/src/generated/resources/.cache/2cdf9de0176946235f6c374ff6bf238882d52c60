@@ -1,0 +1,6 @@
+// 26.4	2026-12-10T11:24:49.061914603	Registries for Reloadable (simplemusket[1]): [minecraft, simplemusket]
+d717fee42fb9ed06f70594aa243071b6cb3385eb data/simplemusket/advancement/recipes/combat/cartridge.json
+5c343b555cab42b256bd23757e5ad3e42f33d256 data/simplemusket/advancement/recipes/combat/musket.json
+120e28408cb6b942bdb739cb41706908f72b8912 data/simplemusket/loot_table/entities/gunslinger.json
+ff8fc7dfcb0286475f5f6dc673d7d999c7d5fddb data/simplemusket/recipe/cartridge.json
+81f0aad1b27de3b73dc48d45ca643394339f1ac7 data/simplemusket/recipe/musket.json

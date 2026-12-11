@@ -5,7 +5,9 @@ import com.mojang.serialization.MapCodec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.entity.Entity;
+import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.enchantment.EnchantedItemInUse;
 import net.minecraft.world.item.enchantment.LevelBasedValue;
 import net.minecraft.world.item.enchantment.effects.EnchantmentEntityEffect;
@@ -19,8 +21,13 @@ public record AmmoBonusEffect(LevelBasedValue ammoBonus) implements EnchantmentE
 
     @Override
     public void apply(ServerLevel level, int enchantmentLevel, EnchantedItemInUse item, Entity entity, Vec3 vec3) {
-        if (entity instanceof LivingEntity living && living.isDeadOrDying() && living.getLastDamageSource() != null) {
-            item.itemStack().set(ModRegistry.AMMO_BONUS.value(), (int) ammoBonus.calculate(enchantmentLevel));
+        LivingEntity owner = item.owner();
+        EquipmentSlot slot = item.inSlot();
+        if (owner != null && slot != null && entity instanceof LivingEntity living && living.isDeadOrDying() && living.getLastDamageSource() != null) {
+            ItemStack inHand = owner.getItemBySlot(slot);
+            if (ItemStack.isSameItem(inHand, item.itemStack())) {
+                inHand.set(ModRegistry.AMMO_BONUS.value(), (int) ammoBonus.calculate(enchantmentLevel));
+            }
         }
     }
 

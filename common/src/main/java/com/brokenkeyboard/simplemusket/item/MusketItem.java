@@ -50,7 +50,7 @@ public class MusketItem extends ProjectileWeaponItem {
     @Override
     public InteractionResult use(Level level, Player player, InteractionHand hand) {
         ItemStack stack = player.getItemInHand(hand);
-        if ((isLoaded(stack) || !player.getProjectile(stack).isEmpty()) && !player.isEyeInFluid(FluidTags.WATER) && !player.isEyeInFluid(FluidTags.LAVA)) {
+        if ((isLoaded(stack) || !player.getProjectile(stack).isEmpty()) && !player.isEyeInFluid(FluidTags.SWIMMABLE)) {
             player.startUsingItem(hand);
             return InteractionResult.CONSUME;
         }
@@ -59,7 +59,7 @@ public class MusketItem extends ProjectileWeaponItem {
 
     @Override
     public boolean releaseUsing(ItemStack stack, Level level, LivingEntity entity, int timeLeft) {
-        if (entity.isEyeInFluid(FluidTags.WATER) || entity.isEyeInFluid(FluidTags.LAVA)) return false;
+        if (entity.isEyeInFluid(FluidTags.SWIMMABLE)) return false;
         if (isLoaded(stack)) {
             int aimTicks = getUseDuration(stack, entity) - timeLeft;
             float uncertainty = 12 - Math.clamp(aimTicks / Config.AIM_TIME.get(), 0, 1) * 12;
@@ -78,7 +78,7 @@ public class MusketItem extends ProjectileWeaponItem {
 
     @Override
     public void onUseTick(Level level, LivingEntity entity, ItemStack stack, int timeLeft) {
-        if (entity.isEyeInFluid(FluidTags.WATER) || entity.isEyeInFluid(FluidTags.LAVA)) entity.stopUsingItem();
+        if (entity.isEyeInFluid(FluidTags.SWIMMABLE)) entity.stopUsingItem();
         int useTime = getUseDuration(stack, entity) - timeLeft;
 
         SoundSource source = entity instanceof Player ? SoundSource.PLAYERS : SoundSource.HOSTILE;
@@ -97,7 +97,7 @@ public class MusketItem extends ProjectileWeaponItem {
         if (!(level instanceof ServerLevel serverLevel) || (shooter instanceof Mob && target == null)) return;
         ChargedProjectiles projectiles = stack.get(DataComponents.CHARGED_PROJECTILES);
         if (projectiles != null && !projectiles.isEmpty()) {
-            this.shoot(serverLevel, shooter, hand, stack, projectiles.itemCopies(), velocity, uncertainty, shooter instanceof Player, target);
+            this.shoot(serverLevel, shooter, hand, stack, projectiles.itemCopies().toList(), velocity, uncertainty, shooter instanceof Player, target);
             ItemStack bullet = getLoadedAmmo(stack);
             setAmmo(stack, new ItemStack(bullet.getItem(), bullet.getCount() - 1));
         }
@@ -159,7 +159,7 @@ public class MusketItem extends ProjectileWeaponItem {
 
     public static ItemStack getLoadedAmmo(ItemStack stack) {
         ChargedProjectiles projectiles = stack.getOrDefault(DataComponents.CHARGED_PROJECTILES, ChargedProjectiles.EMPTY);
-        return (!(stack.getItem() instanceof MusketItem) || projectiles.isEmpty()) ? ItemStack.EMPTY : projectiles.itemCopies().getFirst();
+        return (!(stack.getItem() instanceof MusketItem) || projectiles.isEmpty()) ? ItemStack.EMPTY : projectiles.itemCopies().toList().getFirst();
     }
 
     public static boolean isLoaded(ItemStack stack) {

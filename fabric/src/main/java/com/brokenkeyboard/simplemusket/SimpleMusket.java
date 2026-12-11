@@ -1,8 +1,8 @@
 package com.brokenkeyboard.simplemusket;
 
-import com.brokenkeyboard.simplemusket.item.BulletDispenseBehavior;
 import com.brokenkeyboard.simplemusket.network.S2CSoundPayload;
-import fuzs.forgeconfigapiport.fabric.api.v5.ConfigRegistry;
+import fuzs.forgeconfigapiport.fabric.api.v6.ConfigRegistry;
+import fuzs.forgeconfigapiport.fabric.fml.config.ModConfig;
 import net.fabricmc.api.ModInitializer;
 import net.fabricmc.fabric.api.attachment.v1.AttachmentRegistry;
 import net.fabricmc.fabric.api.attachment.v1.AttachmentType;
@@ -17,9 +17,7 @@ import net.minecraft.world.entity.SpawnPlacementTypes;
 import net.minecraft.world.entity.SpawnPlacements;
 import net.minecraft.world.entity.monster.PatrollingMonster;
 import net.minecraft.world.item.CreativeModeTabs;
-import net.minecraft.world.level.block.DispenserBlock;
 import net.minecraft.world.level.levelgen.Heightmap;
-import net.neoforged.fml.config.ModConfig;
 
 public class SimpleMusket implements ModInitializer {
 
@@ -28,12 +26,10 @@ public class SimpleMusket implements ModInitializer {
 
     @Override
     public void onInitialize() {
-        ConfigRegistry.INSTANCE.register(Constants.MOD_ID, ModConfig.Type.COMMON, Config.SPEC);
+        ConfigRegistry.INSTANCE.register(Constants.MOD_ID, ModConfig.Type.SYNCED, Config.SPEC);
         ModRegistry.createEntityAttributes(FabricDefaultAttributeRegistry::register);
         SpawnPlacements.register(ModRegistry.GUNSLINGER.value(), SpawnPlacementTypes.ON_GROUND, Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, PatrollingMonster::checkPatrollingMonsterSpawnRules);
         ModRegistry.registerSensorGoal();
-
-        DispenserBlock.registerBehavior(ModRegistry.CARTRIDGE.value(), new BulletDispenseBehavior(ModRegistry.CARTRIDGE.value()));
 
         CreativeModeTabEvents.modifyOutputEvent(CreativeModeTabs.COMBAT).register(content -> content.accept(ModRegistry.MUSKET.value()));
         CreativeModeTabEvents.modifyOutputEvent(CreativeModeTabs.COMBAT).register(content -> content.accept(ModRegistry.CARTRIDGE.value()));

@@ -8,6 +8,7 @@ import com.brokenkeyboard.simplemusket.entity.BulletEntity;
 import com.brokenkeyboard.simplemusket.entity.Gunslinger;
 import com.brokenkeyboard.simplemusket.item.BulletItem;
 import com.brokenkeyboard.simplemusket.item.MusketItem;
+import com.brokenkeyboard.simplemusket.item.ShootCartridgeDispenseBehavior;
 import com.brokenkeyboard.simplemusket.mixin.VillagerHostilesSensorAccessor;
 import com.brokenkeyboard.simplemusket.platform.Services;
 import com.google.common.collect.ImmutableMap;
@@ -54,7 +55,7 @@ public class ModRegistry {
 
     public static final Holder<Item> MUSKET = Services.PLATFORM.createItem("musket", () -> MusketItem::new, properties -> properties.durability(384).enchantable(1));
     public static final Holder<Item> CARTRIDGE = Services.PLATFORM.createItem("cartridge", () -> BulletItem::new, properties -> properties);
-    public static final Holder<Item> GUNSLINGER_EGG = Services.PLATFORM.createItem("gunslinger_spawn_egg", () -> SpawnEggItem::new, properties -> properties.spawnEgg(GUNSLINGER.value()));
+    public static final Holder<Item> GUNSLINGER_EGG = Services.PLATFORM.createItem("gunslinger_spawn_egg", () -> SpawnEggItem::new, properties -> properties.spawns(GUNSLINGER.value()));
 
     public static final Holder<SoundEvent> MUSKET_LOAD_0 = Services.PLATFORM.createSound("musket_load0", () -> SoundEvent.createVariableRangeEvent(location("musket_load0")));
     public static final Holder<SoundEvent> MUSKET_LOAD_1 = Services.PLATFORM.createSound("musket_load1", () -> SoundEvent.createVariableRangeEvent(location("musket_load1")));
@@ -66,6 +67,7 @@ public class ModRegistry {
     static {
         Services.PLATFORM.createEntitySubPredicate("fully_aimed", FullyAimedPredicate.CODEC);
         Services.PLATFORM.createEntityEffectComponent("ammo_bonus", AmmoBonusEffect.CODEC);
+        Services.PLATFORM.createDispenseBehavior("shoot_cartridge", ShootCartridgeDispenseBehavior.MAP_CODEC);
     }
 
     public static final Holder<DataComponentType<List<ConditionalEffect<DamageDistanceEffect>>>> DAMAGE_DISTANCE = Services.PLATFORM.createEnchantmentComponent("damage_distance", builder ->

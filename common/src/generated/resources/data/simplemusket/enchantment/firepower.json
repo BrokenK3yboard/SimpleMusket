@@ -15,13 +15,11 @@
           }
         },
         "requirements": {
-          "condition": "minecraft:entity_properties",
+          "type": "minecraft:entity_properties",
           "entity": "direct_attacker",
           "predicate": {
-            "type": "simplemusket:bullet",
-            "type_specific": {
-              "type": "simplemusket:fully_aimed"
-            }
+            "minecraft:entity_type": "simplemusket:bullet",
+            "simplemusket:fully_aimed": {}
           }
         }
       }
@@ -37,13 +35,11 @@
           }
         },
         "requirements": {
-          "condition": "minecraft:entity_properties",
+          "type": "minecraft:entity_properties",
           "entity": "direct_attacker",
           "predicate": {
-            "type": "simplemusket:bullet",
-            "type_specific": {
-              "type": "simplemusket:fully_aimed"
-            }
+            "minecraft:entity_type": "simplemusket:bullet",
+            "simplemusket:fully_aimed": {}
           }
         }
       }

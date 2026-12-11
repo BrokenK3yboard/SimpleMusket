@@ -43,7 +43,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "simplemusket:musket"
+        "recipes": "simplemusket:musket"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

@@ -1,6 +1,5 @@
 package com.brokenkeyboard.simplemusket.item;
 
-import com.brokenkeyboard.simplemusket.Constants;
 import com.brokenkeyboard.simplemusket.entity.BulletEntity;
 import net.minecraft.core.Direction;
 import net.minecraft.core.Position;
@@ -19,10 +18,5 @@ public class BulletItem extends Item implements ProjectileItem {
     @Override
     public Projectile asProjectile(Level level, Position pos, ItemStack stack, Direction direction) {
         return new BulletEntity(level, null, pos.x(), pos.y(), pos.z(), null);
-    }
-
-    @Override
-    public ProjectileItem.DispenseConfig createDispenseConfig() {
-        return DispenseConfig.builder().uncertainty(0.5F).power(Constants.BULLET_VELOCITY).build();
     }
 }

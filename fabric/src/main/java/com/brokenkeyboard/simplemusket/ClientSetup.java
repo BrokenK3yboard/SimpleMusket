@@ -11,20 +11,20 @@ import com.brokenkeyboard.simplemusket.network.S2CSoundPayload;
 import net.fabricmc.api.ClientModInitializer;
 import net.fabricmc.fabric.api.client.networking.v1.ClientPlayNetworking;
 import net.fabricmc.fabric.api.client.rendering.v1.ModelLayerRegistry;
+import net.minecraft.client.core.registries.BuiltInClientRegistries;
 import net.minecraft.client.renderer.entity.EntityRenderers;
-import net.minecraft.client.renderer.item.properties.numeric.RangeSelectItemModelProperties;
-import net.minecraft.client.renderer.item.properties.select.SelectItemModelProperties;
+import net.minecraft.core.Registry;
 
 public class ClientSetup implements ClientModInitializer {
 
     @Override
     public void onInitializeClient() {
-        EntityRenderers.register(ModRegistry.BULLET_ENTITY.value(), BulletEntityRenderer::new);
-        EntityRenderers.register(ModRegistry.GUNSLINGER.value(), GunslingerRenderer::new);
+        EntityRenderers.register(BuiltInClientRegistries.ENTITY_RENDERER, ModRegistry.BULLET_ENTITY.value(), BulletEntityRenderer::new);
+        EntityRenderers.register(BuiltInClientRegistries.ENTITY_RENDERER, ModRegistry.GUNSLINGER.value(), GunslingerRenderer::new);
         ModelLayerRegistry.registerModelLayer(GunslingerHatLayer.GUNSLINGER_HAT, GunslingerHatModel::createBodyLayer);
 
-        SelectItemModelProperties.ID_MAPPER.put(ModRegistry.location("musket_state"), MusketState.TYPE);
-        RangeSelectItemModelProperties.ID_MAPPER.put(ModRegistry.location("musket_loading"), MusketLoading.MAP_CODEC);
+        Registry.register(BuiltInClientRegistries.SELECT_ITEM_MODEL_PROPERTY_TYPE, ModRegistry.location("musket_state"), MusketState.TYPE);
+        Registry.register(BuiltInClientRegistries.RANGE_SELECT_ITEM_MODEL_PROPERTY_TYPE, ModRegistry.location("musket_loading"), MusketLoading.MAP_CODEC);
 
         ClientPlayNetworking.registerGlobalReceiver(S2CSoundPayload.TYPE, (payload, context) ->
                 context.client().execute(() -> ClientPacketHandler.playSound(payload.soundSource(), payload.pos())));

@@ -16,7 +16,9 @@ public record AmmoCountEffect(LevelBasedValue base) {
 
     public float process(int level, ItemStack weapon, float ammoCount) {
         int bonus = Optional.ofNullable(weapon.get(ModRegistry.AMMO_BONUS.value())).orElse(0);
+        System.out.println("WEAPON: " + weapon.getDisplayName() + " " + weapon.get(ModRegistry.AMMO_BONUS.value()));
         weapon.remove(ModRegistry.AMMO_BONUS.value());
+        System.out.println("FINAL COUNT: " + (ammoCount + base.calculate(level) + bonus));
         return ammoCount + base.calculate(level) + bonus;
     }
 }

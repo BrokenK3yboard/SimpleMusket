@@ -16,7 +16,7 @@ public class SMEnchantmentProvider extends EnchantmentTagsProvider {
 
     @Override
     protected void addTags(HolderLookup.Provider provider) {
-        tag(SMDataPackProvider.MUSKET_EXCLUSIVE).add(SMDataPackProvider.FIREPOWER).add(SMDataPackProvider.LONGSHOT).add(SMDataPackProvider.REPEATING);
-        tag(EnchantmentTags.NON_TREASURE).add(SMDataPackProvider.FIREPOWER).add(SMDataPackProvider.LONGSHOT).add(SMDataPackProvider.REPEATING);
+        tag(SMDatagen.MUSKET_EXCLUSIVE).add(SMDatagen.FIREPOWER).add(SMDatagen.LONGSHOT).add(SMDatagen.REPEATING);
+        tag(EnchantmentTags.NON_TREASURE).add(SMDatagen.FIREPOWER).add(SMDatagen.LONGSHOT).add(SMDatagen.REPEATING);
     }
 }

@@ -9,7 +9,7 @@
     "RaiderTypeMixin"
   ],
   "client": [
-    "ItemInHandRendererMixin",
+    "FirstPersonHandsAndItemsMixin",
     "PlayerRendererMixin"
   ],
   "server": [
